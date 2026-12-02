@@ -1,0 +1,159 @@
+:root {
+  --asfalto: #1d252c;
+  --asfalto-2: #2b3640;
+  --concreto: #e9ebe8;
+  --papel: #f8f9f7;
+  --faixa: #f2b705;
+  --livre: #2f7d52;
+  --ocupada: #a8402f;
+  --azul-placa: #1c3f94;
+  --tinta: #1d252c;
+  --tinta-suave: #56626b;
+  --linha: #c9cec9;
+  --fonte-titulo: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --fonte-corpo: 'Barlow', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--concreto);
+  color: var(--tinta);
+  font-family: var(--fonte-corpo);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+h1, h2 { font-family: var(--fonte-titulo); line-height: 1.1; margin: 0; }
+h1 { font-size: 2.4rem; font-weight: 700; }
+h2 { font-size: 1.6rem; font-weight: 700; }
+
+:focus-visible { outline: 3px solid var(--azul-placa); outline-offset: 2px; }
+
+/* ---------- Topo ---------- */
+.topo { background: var(--asfalto); border-bottom: 6px solid var(--faixa); }
+.topo-conteudo {
+  max-width: 1040px; margin: 0 auto; padding: 14px 20px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px;
+}
+.marca { margin: 0; color: #fff; font-family: var(--fonte-titulo); font-size: 1.5rem; font-weight: 700; }
+nav { display: flex; flex-wrap: wrap; gap: 4px; }
+.nav-link {
+  color: #d5dbe0; text-decoration: none; padding: 8px 14px; border-radius: 4px; font-weight: 500;
+}
+.nav-link:hover { background: var(--asfalto-2); color: #fff; }
+.nav-link.ativo { background: var(--faixa); color: var(--asfalto); }
+.topo :focus-visible { outline-color: #fff; }
+
+/* ---------- Conteúdo ---------- */
+.conteudo { max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; }
+.secao-estreita { max-width: 640px; }
+.resumo { color: var(--tinta-suave); margin: 6px 0 24px; }
+.suave { color: var(--tinta-suave); }
+.so-leitor {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+.vazio { background: var(--papel); border: 1px dashed var(--linha); border-radius: 6px; padding: 28px; text-align: center; }
+.vazio p { margin-top: 0; }
+
+/* ---------- Botões ---------- */
+.botao {
+  display: inline-block; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; text-align: center;
+  padding: 10px 18px; border-radius: 4px; border: 2px solid var(--asfalto); background: transparent; color: var(--asfalto);
+}
+.botao:hover { background: var(--asfalto); color: #fff; }
+.botao-primario { background: var(--asfalto); color: #fff; }
+.botao-primario:hover { background: var(--asfalto-2); }
+.botao-perigo { padding: 6px 12px; border-color: var(--ocupada); color: var(--ocupada); }
+.botao-perigo:hover { background: var(--ocupada); color: #fff; }
+.botao-perigo-cheio { background: var(--ocupada); border-color: var(--ocupada); color: #fff; }
+.botao-perigo-cheio:hover { background: #8a3224; border-color: #8a3224; }
+
+/* ---------- Formulário ---------- */
+.formulario {
+  background: var(--papel); border: 1px solid var(--linha); border-radius: 6px; padding: 24px;
+  display: grid; gap: 18px;
+}
+.formulario-placa { display: flex; justify-content: center; padding: 6px 0 2px; }
+.linha { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.campo { display: grid; gap: 6px; align-content: start; }
+.campo label, .busca label { font-weight: 600; font-size: 0.95rem; }
+input, select {
+  font: inherit; color: inherit; width: 100%; padding: 10px 12px; background: #fff;
+  border: 1.5px solid #8d979e; border-radius: 4px;
+}
+input:focus, select:focus { border-color: var(--azul-placa); }
+.campo-erro input, .campo-erro select { border-color: var(--ocupada); }
+.erro { margin: 0; color: var(--ocupada); font-size: 0.9rem; font-weight: 500; }
+.formulario .botao { justify-self: start; }
+
+/* ---------- Placa ---------- */
+.placa {
+  display: inline-flex; flex-direction: column; align-items: stretch; overflow: hidden;
+  background: #fff; border: 2px solid var(--asfalto); border-radius: 6px; min-width: 150px; text-align: center;
+}
+.placa-faixa {
+  background: var(--azul-placa); color: #fff; font-family: var(--fonte-titulo); font-weight: 600;
+  font-size: 0.75rem; letter-spacing: 0.12em; padding: 1px 0;
+}
+.placa-texto { font-family: var(--fonte-titulo); font-weight: 700; font-size: 2rem; letter-spacing: 0.06em; padding: 0 12px 2px; }
+.placa-vazia .placa-texto { color: #b3bac0; }
+.placa-pequena { min-width: 96px; border-width: 1.5px; border-radius: 4px; }
+.placa-pequena .placa-faixa { font-size: 0.55rem; }
+.placa-pequena .placa-texto { font-size: 1.1rem; padding: 0 8px; }
+
+/* ---------- Tabela ---------- */
+.busca { display: grid; gap: 6px; max-width: 420px; margin-bottom: 18px; }
+.tabela-rolagem { overflow-x: auto; background: var(--papel); border: 1px solid var(--linha); border-radius: 6px; }
+.tabela { width: 100%; border-collapse: collapse; min-width: 760px; }
+.tabela th, .tabela td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--linha); vertical-align: middle; }
+.tabela th { background: var(--asfalto); color: #fff; font-weight: 600; font-size: 0.9rem; }
+.tabela tbody tr:last-child td { border-bottom: 0; }
+.col-vaga { font-family: var(--fonte-titulo); font-weight: 700; font-size: 1.6rem; width: 70px; }
+
+/* ---------- Pátio (vagas disponíveis) ---------- */
+.opcao { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 18px; font-weight: 500; cursor: pointer; }
+.opcao input { width: auto; accent-color: var(--azul-placa); }
+.patio {
+  background: var(--asfalto); border-radius: 6px; padding: 18px;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px;
+}
+.baia {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px;
+  min-height: 132px; padding: 10px 6px; text-decoration: none; color: #fff;
+  border-left: 5px solid var(--faixa); border-right: 5px solid var(--faixa);
+  background: var(--asfalto-2);
+}
+.baia-numero { font-family: var(--fonte-titulo); font-weight: 700; font-size: 2.6rem; line-height: 1; }
+.baia-info { font-size: 0.85rem; font-weight: 500; }
+.baia-livre:hover { background: var(--livre); }
+.baia-livre .baia-info { color: #bfe6cf; }
+.baia-livre:hover .baia-info { color: #fff; }
+.baia-ocupada { background: #3a2a28; color: #d9b8b2; border-color: #7b5a2a; }
+.baia-ocupada .baia-info { color: #d9b8b2; letter-spacing: 0.04em; }
+.patio :focus-visible { outline-color: #fff; }
+
+/* ---------- Modal ---------- */
+.modal-fundo {
+  position: fixed; inset: 0; background: rgba(15, 20, 24, 0.6); z-index: 10;
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+}
+.modal {
+  background: var(--papel); border-radius: 8px; border-top: 6px solid var(--faixa);
+  max-width: 460px; width: 100%; padding: 24px; display: grid; gap: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+.modal:focus { outline: none; }
+.modal-corpo p { margin: 0; }
+.modal-acoes { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+
+@media (max-width: 560px) {
+  h1 { font-size: 2rem; }
+  .linha { grid-template-columns: 1fr; }
+  .formulario { padding: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
